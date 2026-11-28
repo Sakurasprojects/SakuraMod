@@ -4,6 +4,8 @@ import dev.sakura.module.impl.AdvBaseFinder;
 import dev.sakura.module.impl.AutoArmor;
 import dev.sakura.module.impl.AutoPilot;
 import dev.sakura.module.impl.BlockSearch;
+import dev.sakura.module.impl.CustomFOV;
+import dev.sakura.module.impl.Skybox;
 import dev.sakura.module.impl.NewChunks;
 import dev.sakura.module.impl.PlayerLog;
 import dev.sakura.module.impl.SignFinder;
@@ -57,6 +59,8 @@ public final class ModuleManager {
 	public static final Nametags NAMETAGS = new Nametags();
 	public static final Zoom ZOOM = new Zoom();
 	public static final BlockSearch BLOCK_SEARCH = new BlockSearch();
+	public static final Skybox SKYBOX = new Skybox();
+	public static final CustomFOV CUSTOM_FOV = new CustomFOV();
 	public static final Hud HUD = new Hud();
 	// Movement
 	public static final Sprint SPRINT = new Sprint();
@@ -83,7 +87,7 @@ public final class ModuleManager {
 
 	public static final List<Module> ALL = List.of(
 			KILL_AURA, TRIGGER_BOT, AUTO_CLICKER, AUTO_TOTEM, AUTO_ARMOR, AUTO_EAT, VELOCITY,
-			XRAY, FULLBRIGHT, ESP, TRACERS, CHEST_ESP, NAMETAGS, BLOCK_SEARCH, ZOOM, HUD,
+			XRAY, FULLBRIGHT, ESP, TRACERS, CHEST_ESP, NAMETAGS, BLOCK_SEARCH, SKYBOX, CUSTOM_FOV, ZOOM, HUD,
 			SPRINT, SPEED, FLIGHT, ELYTRA_FLY, STEP, NO_FALL, INVENTORY_MOVE, AUTO_PILOT,
 			BASE_FINDER, ADV_BASE_FINDER, NEW_CHUNKS, SIGN_FINDER, PLAYER_LOG, SCAFFOLD, NUKER, AUTO_DIG, AUTO_FARM, FAST_PLACE, AUTO_TOOL, AUTO_RESPAWN);
 

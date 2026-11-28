@@ -69,6 +69,9 @@ public abstract class Module {
 	/** Visual-only modules that stay on across world changes and remember their on/off state. */
 	public boolean isPersistent() { return false; }
 
+	/** For persistent modules: on/off state when nothing is saved yet. */
+	public boolean defaultOn() { return false; }
+
 	/** Called by the menu after one of this module's settings changes. */
 	public void onSettingChanged() {}
 

@@ -12,7 +12,8 @@
 		"MinecraftAccessor",
 		"MinecraftInvoker",
 		"MinecraftMixin",
-		"SectionCompilerMixin"
+		"SectionCompilerMixin",
+		"SkyRendererMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

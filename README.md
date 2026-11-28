@@ -6,7 +6,7 @@ Built against Fabric Loader 0.20.1, Fabric API 0.166.2+26.3, Loom 1.19.6, Java 2
 
 ## Install
 1. Install [Fabric Loader](https://fabricmc.net/use/installer/) 0.20.1 or newer for Minecraft 26.3.
-2. Download `sakuramod-1.0.0.jar` from the [Releases](../../releases) page.
+2. Download the latest `sakuramod-x.y.z.jar` from the [Releases](../../releases) page.
 3. Put it and [Fabric API](https://modrinth.com/mod/fabric-api) for 26.3 into `.minecraft/mods`.
 
 > **Use at your own risk.** Many servers ban hacked clients, and none of these modules hide from anti-cheat.
@@ -37,6 +37,8 @@ Modules without a default key are toggled from the menu, or you can bind keys in
 | Render | ChestESP | . | Boxes around chests, ender chests, shulkers, barrels (optionally hoppers/dispensers) through walls |
 | Render | Nametags | - | Name, health and distance above players/mobs through walls |
 | Render | BlockSearch | - | Highlights nether/end portals, beds, respawn anchors, anvils, lodestones, conduits, enchanting tables, beacons through walls |
+| Render | Skybox | - | Custom sky in the overworld and End. Built-in: Sakura, Night, Sunset, Void. Custom: see below |
+| Render | CustomFOV | - | FOV from 10° to 170°, past vanilla's 30-110 limit. Sprint/effect FOV changes still apply |
 | Render | Zoom | Z (hold) | Zoom 2-10x while held |
 | Render | HUD | - | On by default: client info, FPS/ping, XYZ, speed, module list, armor, totem count |
 | Movement | Sprint | - | Always sprint when walking forward. Pauses while KillAura crits are on |
@@ -60,7 +62,15 @@ Modules without a default key are toggled from the menu, or you can bind keys in
 | World | AutoTool | - | Switches to the best hotbar tool while mining, then switches back |
 | World | AutoRespawn | - | Respawns instantly (not in hardcore) |
 
-All modules start off and switch off when you change world or disconnect.
+### Custom skyboxes
+1. Open `.minecraft/config/sakuramod/skyboxes/` (created on first launch).
+2. Make a folder, e.g. `my_sky`, with six square PNGs of the same size:
+   `front.png back.png left.png right.png top.png bottom.png` (or `north/south/west/east/up/down.png`; front = north).
+3. Restart Minecraft, open the menu, right-click **Skybox** and pick `my_sky` under **Sky**.
+
+The Nether has no sky, so the skybox only shows in the overworld and the End.
+
+All modules start off and switch off when you change world or disconnect (except HUD and Skybox, which are cosmetic and remembered).
 Settings are saved to `config/sakuramod.properties` when the menu closes.
 
 Key conflicts: vanilla uses X/C for creative hotbar save/load. Rebind if you need those.

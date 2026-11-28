@@ -37,7 +37,10 @@ public final class SakuraConfig {
 				String v = p.getProperty(m.id() + "." + s.name());
 				if (v != null) s.setFromString(v);
 			}
-			if (m.isPersistent()) m.setEnabled(!"false".equals(p.getProperty(m.id() + ".enabled")));
+			if (m.isPersistent()) {
+				String saved = p.getProperty(m.id() + ".enabled");
+				m.setEnabled(saved == null ? m.defaultOn() : Boolean.parseBoolean(saved));
+			}
 		}
 		SakuraScreen.loadLayout(p);
 	}

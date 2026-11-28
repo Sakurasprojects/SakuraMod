@@ -28,7 +28,8 @@ public final class SakuraHud implements HudElement {
 	private static final int PINK_TEXT = 0xFFF9A8D4;
 	private static final int WHITE = 0xFFFFFFFF;
 	private static final int GRAY = 0xFFAAAAAA;
-	private static final String VERSION = "v1.0.0";
+	private static final String VERSION = "v" + net.fabricmc.loader.api.FabricLoader.getInstance()
+			.getModContainer("sakuramod").map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("?");
 
 	/** Created on first draw: ItemStacks can't be built during mod init (components not bound yet). */
 	private static ItemStack totemIcon;

@@ -22,6 +22,9 @@ public final class Hud extends Module {
 	@Override
 	public boolean isPersistent() { return true; }
 
+	@Override
+	public boolean defaultOn() { return true; }
+
 	/** Tracks horizontal speed in blocks per second (= m/s), measured per client tick. */
 	@Override
 	public void onTick() {
