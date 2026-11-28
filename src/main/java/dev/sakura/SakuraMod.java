@@ -42,6 +42,7 @@ public final class SakuraMod implements ClientModInitializer {
 	}
 
 	private static void onTick(Minecraft mc) {
+		ModuleManager.SKYBOX.pollUpload();
 		// World change or disconnect: switch everything off so nothing keeps clicking or attacking.
 		if (mc.level != lastLevel) {
 			if (lastLevel != null) ModuleManager.disableAll();

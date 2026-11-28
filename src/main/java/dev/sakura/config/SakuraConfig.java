@@ -48,7 +48,9 @@ public final class SakuraConfig {
 	public static void save() {
 		Properties p = new Properties();
 		for (Module m : ModuleManager.ALL) {
-			for (Setting<?> s : m.settings()) p.setProperty(m.id() + "." + s.name(), String.valueOf(s.get()));
+			for (Setting<?> s : m.settings()) {
+				if (!s.isAction()) p.setProperty(m.id() + "." + s.name(), String.valueOf(s.get()));
+			}
 			if (m.isPersistent()) p.setProperty(m.id() + ".enabled", String.valueOf(m.isEnabled()));
 		}
 		SakuraScreen.saveLayout(p);

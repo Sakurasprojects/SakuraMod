@@ -63,10 +63,14 @@ Modules without a default key are toggled from the menu, or you can bind keys in
 | World | AutoRespawn | - | Respawns instantly (not in hardcore) |
 
 ### Custom skyboxes
-1. Open `.minecraft/config/sakuramod/skyboxes/` (created on first launch).
-2. Make a folder, e.g. `my_sky`, with six square PNGs of the same size:
-   `front.png back.png left.png right.png top.png bottom.png` (or `north/south/west/east/up/down.png`; front = north).
-3. Restart Minecraft, open the menu, right-click **Skybox** and pick `my_sky` under **Sky**.
+**Easiest:** open the menu, right-click **Skybox**, click **Upload image...** and pick an image (PNG/JPG/BMP/TGA).
+It's copied into the skybox folder and shown right away. Supported single images:
+- **2:1 panorama** (equirectangular), the most common sky image you'll find online
+- **4:3 cross** layout (top / left-front-right-back / bottom)
+- **3:2 grid** (front right back / left top bottom)
+
+**Manual:** put images in `.minecraft/config/sakuramod/skyboxes/` and restart. That works for single images like the ones above, or a folder with six square
+images `front back left right top bottom` (or `north south west east up down`; front = north).
 
 The Nether has no sky, so the skybox only shows in the overworld and the End.
 

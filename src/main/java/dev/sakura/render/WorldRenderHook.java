@@ -13,6 +13,8 @@ public final class WorldRenderHook {
 	private WorldRenderHook() {}
 
 	public static void emitFrame(Minecraft mc) {
+		// No render pass is open here (before renderFrame), so GPU uploads for the skybox are allowed.
+		SkyboxRenderer.prepare();
 		if (mc.player == null || mc.level == null) return;
 		try {
 			float pt = mc.getDeltaTracker().getGameTimeDeltaPartialTick(true);

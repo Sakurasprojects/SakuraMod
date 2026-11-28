@@ -290,10 +290,9 @@ public final class SakuraScreen extends net.minecraft.client.gui.screens.Screen 
 	private void drawCycle(GuiGraphicsExtractor g, El el, int mx, int my) {
 		Setting<?> s = el.setting();
 		Draw.roundRect(g, el.x(), el.y(), el.w(), el.h(), 3, el.contains(mx, my) ? 0xFF2E2E38 : FIELD_BG);
-		String label = s.name() + ": " + s.get();
-		String shown = font.plainSubstrByWidth(label, el.w() - 16);
-		g.text(font, shown, el.x() + 5, el.y() + 3, TEXT, false);
-		g.text(font, "▾", el.x() + el.w() - 9, el.y() + 3, MUTED, false);
+		String shown = font.plainSubstrByWidth(s.display(), el.w() - 16);
+		g.text(font, shown, el.x() + 5, el.y() + 3, s.isAction() ? PINK_TEXT : TEXT, false);
+		g.text(font, s.isAction() ? "↑" : "▾", el.x() + el.w() - 9, el.y() + 3, MUTED, false);
 	}
 
 	// ---------------------------------------------------------------- input
